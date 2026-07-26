@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry AI — Estrategista de Reels Dark</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+        .gold-border-gradient {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f3c613 0%, #a87f00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-zinc-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="border-b border-zinc-800/80 bg-zinc-950/50 backdrop-blur-md sticky top-0 z-50 py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-600 flex items-center justify-center font-bold text-zinc-950 text-sm">
+                    J
+                </div>
+                <span class="font-extrabold text-lg tracking-wider text-zinc-100">JERRY <span class="gold-text-gradient">AI</span></span>
+            </div>
+            <div class="text-xs text-zinc-400 font-semibold uppercase tracking-widest bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">
+                ESTRATEGISTA DE COPYS DARK
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-12 flex-grow w-full">
+        <!-- Hero Section -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">
+                TRANSFORME CLIPES EM <span class="gold-text-gradient">REELS VIRAIS</span>
+            </h1>
+            <p class="text-zinc-400 text-sm md:text-base max-w-2xl mx-auto font-light">
+                Insira as informações do seu clipe bruto e deixe o método Jerry lapidar o corte exato de alto impacto e a frase de retenção perfeita para prender a atenção do público.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- Input Form Section (5 Cols on MD) -->
+            <div class="md:col-span-6 bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 gold-glow backdrop-blur-sm">
+                <h2 class="text-lg font-bold text-zinc-200 mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> Configuração do Clipe
+                </h2>
+                
+                <form id="strategistForm" onsubmit="generateStrategy(event)" class="space-y-5">
+                    <!-- URL or Video Description -->
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Qual é o vídeo / cena? (Ex: "Cena do Shelby fumando" ou Link)</label>
+                        <input required type="text" id="videoSource" placeholder="Ex: Clipe do Patrick Bateman sorrindo ou Link do drive" 
+                            class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-lg py-3 px-4 text-zinc-200 text-sm outline-none transition-all placeholder:text-zinc-600">
+                    </div>
+
+                    <!-- Vibe/Theme Selector -->
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Tema / Mentalidade Central</label>
+                        <select id="videoTheme" class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-lg py-3 px-4 text-zinc-200 text-sm outline-none transition-all cursor-pointer">
+                            <option value="clt">Sair do CLT / Liberdade Própria</option>
+                            <option value="underestimated">Subestimado por todos / Dar a volta por cima</option>
+                            <option value="silence">Solidão do Processo / Silêncio estratégico</option>
+                            <option value="revenge">Revanche Social / Provar com resultados</option>
+                            <option value="confidence">Ego e Autoconfiança inabalável</option>
+                        </select>
+                    </div>
+
+                    <!-- Scene visual feature description -->
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Duração aproximada do vídeo original</label>
+                        <input required type="text" id="duration" placeholder="Ex: 30 segundos ou 1 minuto" 
+                            class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-lg py-3 px-4 text-zinc-200 text-sm outline-none transition-all placeholder:text-zinc-600">
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-zinc-950 font-bold py-3 px-4 rounded-lg transition-all transform active:scale-[0.98] text-sm tracking-wider uppercase">
+                        Analisar e Criar Copy
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output / Result Section (6 Cols on MD) -->
+            <div class="md:col-span-6 flex flex-col justify-between">
+                <!-- State: Initial PlaceHolder -->
+                <div id="placeholderState" class="h-full flex flex-col items-center justify-center border-2 border-dashed border-zinc-800 rounded-2xl p-8 text-center bg-zinc-950/20">
+                    <svg class="w-12 h-12 text-zinc-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="text-zinc-400 font-semibold mb-1">Aguardando envio do vídeo</p>
+                    <p class="text-zinc-600 text-xs max-w-xs">Preencha os detalhes do lado esquerdo para gerar os tempos e a copy com o tom do Jerry.</p>
+                </div>
+
+                <!-- State: Loading (Hidden by default) -->
+                <div id="loadingState" class="hidden h-full flex flex-col items-center justify-center border border-zinc-800 bg-zinc-900/40 rounded-2xl p-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-amber-500 mb-4"></div>
+                    <p class="text-zinc-300 font-medium text-sm animate-pulse">Lendo frames do clipe...</p>
+                    <p class="text-zinc-500 text-xs mt-1">Buscando o momento de maior impacto dramático.</p>
+                </div>
+
+                <!-- State: Result Content (Hidden by default) -->
+                <div id="resultState" class="hidden h-full flex flex-col justify-between space-y-6">
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 space-y-6">
+                        <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                            <h3 class="text-sm font-bold text-zinc-300 uppercase tracking-widest flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Análise Concluída
+                            </h3>
+                            <span class="text-xs text-zinc-500 bg-zinc-800 px-2 py-1 rounded">Regra de <6.9s aplicada</span>
+                        </div>
+
+                        <!-- MELHOR MOMENTO -->
+                        <div>
+                            <span class="block text-xs font-bold text-amber-500 uppercase tracking-wider mb-1">1. MELHOR MOMENTO (RECORTE)</span>
+                            <div class="bg-zinc-950 border border-zinc-800/80 rounded-lg p-3 flex justify-between items-center">
+                                <p id="resultTimestamp" class="text-zinc-100 font-mono text-sm font-semibold"></p>
+                                <button onclick="copyToClipboard('resultTimestamp')" class="text-zinc-500 hover:text-zinc-300 text-xs focus:outline-none flex items-center gap-1">
+                                    Copiar
+                                </button>
+                            </div>
+                            <span class="block text-[11px] text-zinc-500 mt-1">Corte sugerido com base na virada de expressão visual do clipe informado.</span>
+                        </div>
+
+                        <!-- FRASE PRINCIPAL -->
+                        <div>
+                            <span class="block text-xs font-bold text-amber-500 uppercase tracking-wider mb-1">2. FRASE SOBREPOSTA (PRINCIPAL)</span>
+                            <div class="bg-zinc-950 border border-zinc-800/80 rounded-lg p-4 relative group">
+                                <p id="resultPhraseMain" class="text-zinc-100 font-bold text-base tracking-wide leading-snug"></p>
+                                <div class="mt-3 flex justify-end">
+                                    <button onclick="copyToClipboard('resultPhraseMain')" class="text-zinc-500 hover:text-zinc-300 text-xs focus:outline-none">
+                                        Copiar Texto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FRASE ALTERNATIVA -->
+                        <div>
+                            <span class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1">3. FRASE SOBREPOSTA (ALTERNATIVA)</span>
+                            <div class="bg-zinc-950 border border-zinc-800/80 rounded-lg p-4 relative group">
+                                <p id="resultPhraseAlt" class="text-zinc-400 font-medium text-sm tracking-wide leading-snug"></p>
+                                <div class="mt-3 flex justify-end">
+                                    <button onclick="copyToClipboard('resultPhraseAlt')" class="text-zinc-500 hover:text-zinc-300 text-xs focus:outline-none">
+                                        Copiar Texto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jerry's Advice Note -->
+                    <div class="bg-zinc-950/80 border border-zinc-800/60 rounded-xl p-4 flex gap-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 text-amber-500 font-extrabold text-xs">J</div>
+                        <div>
+                            <p class="text-xs font-semibold text-zinc-300">Jerry diz:</p>
+                            <p class="text-[11px] text-zinc-500 leading-relaxed mt-0.5">
+                                "Não adicione legenda longa. Deixe a frase na tela por exatamente o tempo do clipe e use um áudio com BPM constante para criar tensão. Silêncio atrai atenção."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900/80 py-6 text-center text-xs text-zinc-600 bg-zinc-950/40">
+        <p>© 2026 Jerry Content Strategist AI. Feito sob medida para construtores de impérios silenciosos.</p>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Banco de dados simulando a inteligência da persona Jerry
+        const database = {
+            clt: {
+                timestamp: "Corte de 0:01.3 a 0:07.9 (6.6 segundos) — Transição para o olhar fixo e determinado",
+                main: "O dia que você percebe que o seu crachá vale menos que o seu silêncio:",
+                alt: "A sensação de assinar a sua própria liberdade enquanto eles batem ponto:"
+            },
+            underestimated: {
+                timestamp: "Corte de 0:02.0 a 0:08.5 (6.5 segundos) — Ponto em que a câmera se aproxima e o personagem esboça um leve sorriso",
+                main: "'Você mudou muito' / Você que finalmente parou de pedir permissão para vencer:",
+                alt: "Quando você para de explicar os seus planos e decide apenas mostrar os resultados:"
+            },
+            silence: {
+                timestamp: "Corte de 0:00.5 a 0:07.2 (6.7 segundos) — Enquadramento escuro em que o personagem caminha sozinho contra o vento",
+                main: "O preço da sua evolução é a solidão que ninguém tem coragem de encarar:",
+                alt: "Você trabalhando em silêncio absoluto enquanto todos acham que você já desistiu:"
+            },
+            revenge: {
+                timestamp: "Corte de 0:02.1 a 0:09.0 (6.9 segundos) — Momento de contraste visual forte onde o personagem se senta confortavelmente",
+                main: "A sensação de voltar ao lugar onde te subestimaram, mas com o jogo ganho:",
+                alt: "Quando o seu silêncio finalmente se transforma no barulho do seu sucesso financeiro:"
+            },
+            confidence: {
+                timestamp: "Corte de 0:01.0 a 0:07.8 (6.8) — Postura ereta e levantamento de queixo do protagonista",
+                main: "O exato momento em que você decide que o seu futuro não depende da aprovação deles:",
+                alt: "A segurança de quem não precisa provar nada para quem nunca construiu absolutamente nada:"
+            }
+        };
+
+        function generateStrategy(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('strategistForm');
+            const placeholder = document.getElementById('placeholderState');
+            const loading = document.getElementById('loadingState');
+            const result = document.getElementById('resultState');
+
+            // Troca de Estados da Tela
+            placeholder.classList.add('hidden');
+            result.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // Simulação de carregamento / inteligência artificial assistindo ao vídeo
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+
+                const selectedTheme = document.getElementById('videoTheme').value;
+                const match = database[selectedTheme];
+
+                // Atualizar dados na UI
+                document.getElementById('resultTimestamp').innerText = match.timestamp;
+                document.getElementById('resultPhraseMain').innerText = `"${match.main}"`;
+                document.getElementById('resultPhraseAlt').innerText = `"${match.alt}"`;
+
+            }, 1800); // tempo de espera para simular o processo analítico
+        }
+
+        // Função de copiar para a área de transferência
+        function copyToClipboard(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText.replace(/"/g, "");
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Copiado com sucesso!");
+            }).catch(err => {
+                console.error("Erro ao copiar: ", err);
+            });
+        }
+    </script>
+</body>
+</html>
